@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/logo-mark.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -28,6 +28,7 @@
     <a href="#univers">L'univers</a>
     <a href="#galerie">Galerie</a>
     <a href="#modeles">Modèles</a>
+    <a href="#configurateur">Personnaliser</a>
     <a href="#texture">Art texturé</a>
     <a class="nav-cta" href="#commande">Commander</a>
   </nav>
@@ -94,6 +95,65 @@
   </div>
 </section>
 
+<section class="section cfg" id="configurateur">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Atelier de personnalisation</p>
+      <h2>Composez <em>votre</em> toile</h2>
+      <p>Choisissez un modèle, puis ajustez l'ambiance, le fond, vos mots et leur écriture. L'aperçu se met à jour en direct ; votre composition est jointe à la demande de commande.</p>
+    </div>
+    <div class="cfg-grid">
+      <div class="cfg-stage reveal">
+        <div class="cfg-wall">
+          <div class="cfg-canvas" id="cfgCanvas" role="img" aria-label="Aperçu de votre composition">
+            <div class="cfg-art" id="cfgArt"></div>
+            <div class="cfg-text" id="cfgText"><p class="cfg-l1" id="cfgL1"></p><p class="cfg-l2" id="cfgL2"></p></div>
+          </div>
+        </div>
+        <p class="cfg-note">Aperçu numérique indicatif. Andria valide avec vous le rendu final avant de créer l'œuvre.</p>
+      </div>
+
+      <div class="cfg-panel reveal">
+        <div class="field">
+          <label for="c-modele">1 · Modèle</label>
+          <select id="c-modele"></select>
+        </div>
+        <div class="cfg-group">
+          <p class="cfg-label">2 · Ambiance de couleurs <span id="cAmbName"></span></p>
+          <div class="swatches" id="cAmb" role="group" aria-label="Ambiance de couleurs"></div>
+        </div>
+        <div class="cfg-group">
+          <p class="cfg-label">3 · Fond du texte <span id="cFondName"></span></p>
+          <div class="swatches" id="cFond" role="group" aria-label="Fond du texte"></div>
+        </div>
+        <div class="cfg-group">
+          <p class="cfg-label">4 · Vos textes</p>
+          <div class="field"><input id="c-l1" type="text" maxlength="40" aria-label="Texte principal" placeholder="Texte principal — un prénom, un titre…"></div>
+          <div class="field"><input id="c-l2" type="text" maxlength="60" aria-label="Seconde ligne" placeholder="Seconde ligne — une date, un lieu, quelques mots…"></div>
+          <div class="pills" id="cPos" role="group" aria-label="Position du texte"></div>
+        </div>
+        <div class="cfg-group">
+          <p class="cfg-label">5 · Police</p>
+          <div class="fonts" id="cFont" role="group" aria-label="Police"></div>
+        </div>
+        <div class="cfg-group">
+          <p class="cfg-label">6 · Couleur du texte <span id="cColName"></span></p>
+          <div class="swatches" id="cCol" role="group" aria-label="Couleur du texte"></div>
+        </div>
+        <div class="cfg-group">
+          <p class="cfg-label">7 · Version</p>
+          <div class="pills" id="cVer" role="group" aria-label="Version"></div>
+        </div>
+        <div class="cfg-total">
+          <div><span id="cSum"></span><small>Prix du modèle ; une personnalisation poussée peut le faire évoluer.</small></div>
+          <strong id="cPrice"></strong>
+        </div>
+        <a class="btn btn-gold btn-full" href="#commande" id="cOrder">Commander cette composition</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section texture" id="texture">
   <div class="wrap texture-grid">
     <div class="texture-art reveal" id="textureArt" aria-hidden="true"></div>
@@ -146,6 +206,10 @@
         </div>
       </div>
       <p class="recap" id="recap" aria-live="polite"></p>
+      <div class="custom-box" id="customBox" hidden>
+        <div><strong>Personnalisation jointe</strong><button type="button" id="customClear">Retirer</button></div>
+        <pre id="customText"></pre>
+      </div>
       <div class="row">
         <div class="field">
           <label for="f-nom">Nom</label>

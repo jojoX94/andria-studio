@@ -2,6 +2,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let custom = null; // composition issue du configurateur, jointe à la commande
   const prix = (n) => `${n}\u00a0${CONFIG.devise}`;
   const placeholder = (theme, seed, label) =>
     `${artSVG(theme, seed)}<span class="ph-tag">${label}</span>`;
@@ -139,6 +140,7 @@
             <span>Toile peinte à la main<small>sur commande</small></span><strong>${prix(m.prixToile)}</strong>
           </a>
         </div>
+        <a class="model-custom" href="#configurateur" data-cfg="${m.id}">Personnaliser ce modèle</a>
       </div>
     </article>`).join("");
 
@@ -151,6 +153,9 @@
     const isModel = fType.value === "modele";
     modelFields.hidden = !isModel;
     recap.hidden = !isModel;
+    if (custom && custom.modele !== fModele.value) custom = null;
+    $("#customBox").hidden = !(isModel && custom);
+    if (custom) $("#customText").textContent = custom.lignes.join("\n");
     if (!isModel) return;
     const m = MODELES.find((x) => x.id === fModele.value);
     const toile = fVersion.value === "toile";
@@ -180,6 +185,7 @@
       const toile = d.version === "toile";
       lines.push(`Modèle : ${m.titre} (${m.format})`, `Version : ${toile ? "Toile peinte à la main" : "Impression d'art"} — ${toile ? m.prixToile : m.prixImpression} ${CONFIG.devise}`);
     }
+    if (d.type === "modele" && custom) lines.push("Personnalisation :", ...custom.lignes.map((l) => `  - ${l}`));
     lines.push(`Nom : ${d.nom}`, `E-mail : ${d.email}`);
     if (d.tel) lines.push(`Téléphone : ${d.tel}`);
     if (d.message) lines.push("", d.message);
@@ -218,10 +224,11 @@
         const res = await fetch(CONFIG.formEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...d, _subject: subject, resume: msg }),
+          body: JSON.stringify({ ...d, personnalisation: custom ? custom.lignes.join(" | ") : "", _subject: subject, resume: msg }),
         });
         if (!res.ok) throw new Error(res.status);
         form.reset();
+        custom = null;
         updateForm();
         showDone("Merci, votre demande est envoyée.", "Andria vous répondra personnellement très bientôt.");
       } catch {
@@ -256,6 +263,159 @@
     }
     e.target.textContent = "Message copié ✓";
   });
+
+  /* ---------- Configurateur ---------- */
+  const AMBIANCES = [
+    { id: "originale", nom: "Originale", filtre: "none", pastille: "linear-gradient(135deg,#13254a,#f1dfb4)" },
+    { id: "bleu", nom: "Bleu profond", filtre: "hue-rotate(-12deg) saturate(1.3) brightness(.9)", pastille: "#16306b" },
+    { id: "emeraude", nom: "Émeraude", filtre: "hue-rotate(-60deg) saturate(1.1)", pastille: "#1f7a63" },
+    { id: "violet", nom: "Violet", filtre: "hue-rotate(45deg) saturate(1.1)", pastille: "#5b3a9a" },
+    { id: "rose", nom: "Rose aurore", filtre: "hue-rotate(95deg) saturate(.9) brightness(1.05)", pastille: "#b0457f" },
+    { id: "or", nom: "Or chaud", filtre: "sepia(.6) saturate(1.5) hue-rotate(-10deg)", pastille: "#b98a3a" },
+    { id: "nb", nom: "Noir & blanc", filtre: "grayscale(1) contrast(1.1)", pastille: "linear-gradient(135deg,#111,#ddd)" },
+  ];
+  const FONDS = [
+    { id: "oeuvre", nom: "Sur l'œuvre", couleur: null, texte: "#f3ecdf", pastille: "linear-gradient(135deg,#0c1836,#3a2a5c)" },
+    { id: "ivoire", nom: "Bandeau ivoire", couleur: "#f4eee3", texte: "#141a2c" },
+    { id: "sable", nom: "Bandeau sable", couleur: "#d9c7a6", texte: "#141a2c" },
+    { id: "nuit", nom: "Bandeau nuit", couleur: "#0a0f1f", texte: "#dcbf85" },
+    { id: "libre", nom: "Autre couleur", couleur: "#27455c", texte: "#f3ecdf", libre: true },
+  ];
+  const COULEURS = [
+    { id: "ivoire", nom: "Ivoire", couleur: "#f3ecdf" },
+    { id: "or", nom: "Or", couleur: "#dcbf85" },
+    { id: "blanc", nom: "Blanc", couleur: "#ffffff" },
+    { id: "nuit", nom: "Bleu nuit", couleur: "#141a2c" },
+    { id: "libre", nom: "Autre couleur", couleur: "#8fd6c0", libre: true },
+  ];
+  const POLICES = [
+    { id: "elegante", nom: "Élégante", famille: '"Cormorant Garamond", serif', poids: 500, echelle: 1 },
+    { id: "italique", nom: "Italique", famille: '"Cormorant Garamond", serif', poids: 500, style: "italic", echelle: 1 },
+    { id: "classique", nom: "Classique", famille: '"Playfair Display", serif', poids: 500, echelle: 0.82 },
+    { id: "manuscrite", nom: "Manuscrite", famille: '"Great Vibes", cursive', poids: 400, echelle: 1.2 },
+    { id: "moderne", nom: "Moderne", famille: '"Jost", sans-serif', poids: 400, echelle: 0.6, capitales: true },
+  ];
+  const applyFont = (el, p) => {
+    el.style.fontFamily = p.famille;
+    el.style.fontWeight = p.poids;
+    el.style.fontStyle = p.style || "normal";
+    el.style.textTransform = p.capitales ? "uppercase" : "none";
+    el.style.letterSpacing = p.capitales ? ".16em" : "normal";
+  };
+  const POSITIONS = [["haut", "En haut"], ["centre", "Au centre"], ["bas", "En bas"]];
+  const VERSIONS = [["impression", "Impression d'art"], ["toile", "Toile peinte à la main"]];
+
+  const cfg = { modele: MODELES[0].id, ambiance: "originale", fond: "oeuvre", l1: "", l2: "", position: "bas", police: "elegante", couleur: "ivoire", version: "impression" };
+  const cModele = $("#c-modele"), cArt = $("#cfgArt"), cCanvas = $("#cfgCanvas"), cText = $("#cfgText");
+  cModele.innerHTML = fModele.innerHTML;
+  const byId = (list, id) => list.find((x) => x.id === id);
+
+  const swatches = (el, list, key) => {
+    el.innerHTML = list.map((o) => o.libre
+      ? `<label class="swatch swatch-free" data-v="${o.id}" title="${esc(o.nom)}"><input type="color" value="${o.couleur}" aria-label="${esc(o.nom)}"><span style="background:${o.couleur}"></span></label>`
+      : `<button type="button" class="swatch" data-v="${o.id}" title="${esc(o.nom)}" aria-label="${esc(o.nom)}"><span style="background:${o.pastille || o.couleur}"></span></button>`).join("");
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-v]");
+      if (!b) return;
+      cfg[key] = b.dataset.v;
+      if (key === "fond") cfg.couleur = COULEURS.find((c) => c.couleur === byId(FONDS, cfg.fond).texte)?.id || cfg.couleur;
+      renderCfg();
+    });
+    el.addEventListener("input", (e) => {
+      if (e.target.type !== "color") return;
+      const o = byId(list, "libre");
+      o.couleur = e.target.value;
+      e.target.nextElementSibling.style.background = o.couleur;
+      cfg[key] = "libre";
+      renderCfg();
+    });
+  };
+  const pills = (el, pairs, key) => {
+    el.innerHTML = pairs.map(([v, l]) => `<button type="button" class="pill" data-v="${v}">${esc(l)}</button>`).join("");
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-v]");
+      if (!b) return;
+      cfg[key] = b.dataset.v;
+      renderCfg();
+    });
+  };
+  swatches($("#cAmb"), AMBIANCES, "ambiance");
+  swatches($("#cFond"), FONDS, "fond");
+  swatches($("#cCol"), COULEURS, "couleur");
+  pills($("#cPos"), POSITIONS, "position");
+  pills($("#cVer"), VERSIONS, "version");
+  pills($("#cFont"), POLICES.map((p) => [p.id, p.nom]), "police");
+  $$("#cFont .pill").forEach((b) => {
+    const p = byId(POLICES, b.dataset.v);
+    applyFont(b, p);
+    b.style.fontSize = `${(1.25 * p.echelle).toFixed(2)}rem`;
+  });
+
+  let cfgModelShown = null;
+  function renderCfg() {
+    const m = MODELES.find((x) => x.id === cfg.modele), i = MODELES.indexOf(m);
+    const amb = byId(AMBIANCES, cfg.ambiance), fond = byId(FONDS, cfg.fond), col = byId(COULEURS, cfg.couleur), pol = byId(POLICES, cfg.police);
+    if (cfgModelShown !== m.id) {
+      cArt.innerHTML = m.image ? `<img src="${esc(m.image)}" alt="">` : artSVG(m.theme, i + 31);
+      cfgModelShown = m.id;
+    }
+    cModele.value = m.id;
+    cArt.firstElementChild.style.filter = amb.filtre;
+    cCanvas.dataset.fond = fond.couleur ? "bandeau" : "oeuvre";
+    cCanvas.dataset.pos = cfg.position;
+    cCanvas.classList.toggle("no-text", !cfg.l1 && !cfg.l2 && !!fond.couleur === false);
+    cText.style.background = fond.couleur || "";
+    cText.style.color = col.couleur;
+    const l1 = $("#cfgL1"), l2 = $("#cfgL2");
+    l1.textContent = cfg.l1 || (cfg.l2 ? "" : "Votre texte ici");
+    l1.classList.toggle("ghost", !cfg.l1 && !cfg.l2);
+    l2.textContent = cfg.l2;
+    applyFont(l1, pol);
+    l1.style.fontSize = `${(9 * pol.echelle).toFixed(1)}cqw`;
+    $("#cPos").hidden = !!fond.couleur;
+    $("#cAmbName").textContent = amb.nom;
+    $("#cFondName").textContent = fond.nom;
+    $("#cColName").textContent = col.nom;
+    [["#cAmb", cfg.ambiance], ["#cFond", cfg.fond], ["#cCol", cfg.couleur], ["#cPos", cfg.position], ["#cVer", cfg.version], ["#cFont", cfg.police]].forEach(([sel, v]) =>
+      $$("[data-v]", $(sel)).forEach((b) => {
+        b.classList.toggle("active", b.dataset.v === v);
+        if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", b.dataset.v === v);
+      }));
+    const toile = cfg.version === "toile";
+    $("#cSum").textContent = `${m.titre} · ${m.format} · ${toile ? "toile peinte à la main" : "impression d'art"}`;
+    $("#cPrice").textContent = prix(toile ? m.prixToile : m.prixImpression);
+  }
+  cModele.addEventListener("change", () => { cfg.modele = cModele.value; renderCfg(); });
+  $("#c-l1").addEventListener("input", (e) => { cfg.l1 = e.target.value.trim(); renderCfg(); });
+  $("#c-l2").addEventListener("input", (e) => { cfg.l2 = e.target.value.trim(); renderCfg(); });
+  renderCfg();
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-cfg]");
+    if (!a) return;
+    cfg.modele = a.dataset.cfg;
+    renderCfg();
+  });
+
+  $("#cOrder").addEventListener("click", () => {
+    const amb = byId(AMBIANCES, cfg.ambiance), fond = byId(FONDS, cfg.fond), col = byId(COULEURS, cfg.couleur);
+    const lignes = [
+      `Ambiance : ${amb.nom}`,
+      `Fond du texte : ${fond.nom}${fond.libre ? ` (${fond.couleur})` : ""}`,
+      cfg.l1 || cfg.l2 ? `Texte : « ${[cfg.l1, cfg.l2].filter(Boolean).join(" » / « ")} »` : "Texte : aucun",
+    ];
+    if (cfg.l1 || cfg.l2) {
+      lignes.push(`Police : ${byId(POLICES, cfg.police).nom}`, `Couleur du texte : ${col.nom} (${col.couleur})`);
+      if (!fond.couleur) lignes.push(`Position du texte : ${POSITIONS.find((p) => p[0] === cfg.position)[1].toLowerCase()}`);
+    }
+    custom = { modele: cfg.modele, lignes };
+    fType.value = "modele";
+    fModele.value = cfg.modele;
+    fVersion.value = cfg.version;
+    done.hidden = true;
+    updateForm();
+  });
+  $("#customClear").addEventListener("click", () => { custom = null; updateForm(); });
 
   /* ---------- Apparition au défilement ---------- */
   const els = $$(".reveal");

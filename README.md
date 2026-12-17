@@ -33,6 +33,14 @@ Le site est publié après une minute environ à l'adresse indiquée sur cette p
 
 Tant qu'un fichier n'est pas renseigné, un visuel provisoire dessiné (étiquette « Photo à venir ») s'affiche à sa place.
 
+### Configurateur (« Personnaliser »)
+
+Le client choisit un modèle, une ambiance de couleurs, le fond du texte, ses textes, la police, la couleur
+du texte et la version ; l'aperçu se met à jour en direct. Le bouton « Commander cette composition »
+joint ces choix au formulaire de commande. Les listes d'options (`AMBIANCES`, `FONDS`, `COULEURS`,
+`POLICES`) sont dans `js/main.js`, section « Configurateur ». L'aperçu utilise la photo du modèle dès
+qu'elle est renseignée dans `MODELES`.
+
 ### Conseils pour les photos
 
 - Photographier la toile de face, à la lumière du jour, sans flash.
@@ -55,6 +63,6 @@ index.html        page unique
 css/style.css     mise en forme
 js/data.js        contenu : réglages, galerie, modèles, prix
 js/art.js         visuels provisoires (dessinés en SVG)
-js/main.js        galerie, visionneuse, formulaire
+js/main.js        galerie, visionneuse, configurateur, formulaire
 assets/           logo, photos, vidéos
 ```
