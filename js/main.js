@@ -20,7 +20,7 @@
   $("#year").textContent = new Date().getFullYear();
   $$("#fbLink, #fbLink2").forEach((a) => (a.href = CONFIG.facebook));
 
-  /* ---------- Logo (monogramme provisoire si le fichier manque) ---------- */
+  /* ---------- Logo (monogramme de secours si le fichier manque) ---------- */
   const logo = new Image();
   logo.onload = () => {
     const mark = $("#brandMark");
@@ -29,7 +29,10 @@
     logo.alt = "";
     mark.appendChild(logo);
   };
-  logo.src = CONFIG.logo;
+  logo.src = CONFIG.logoMark || CONFIG.logo;
+  const footLogo = $("#footLogo");
+  footLogo.onerror = () => footLogo.remove();
+  footLogo.src = CONFIG.logo;
 
   /* ---------- Navigation ---------- */
   const nav = $("#nav"), toggle = $("#navToggle");

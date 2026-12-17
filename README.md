@@ -22,7 +22,7 @@ Le site est publié après une minute environ à l'adresse indiquée sur cette p
 
 | À faire | Où |
 | --- | --- |
-| **Logo** | Déposer le fichier sous `assets/logo.png`. Il remplace automatiquement le monogramme « A ». |
+| **Logo** | `assets/logo.jpg` (logo complet) et `assets/logo-mark.png` (monogramme seul, en-tête et onglet). Pour le changer, remplacer ces fichiers. |
 | **Photos de la galerie** | Déposer les fichiers dans `assets/galerie/`, puis renseigner `src` dans la liste `GALERIE`, ex. `src: "assets/galerie/lune-01.jpg"`. |
 | **Vidéos** | Idem avec un fichier `.mp4` (`type: "video"`). `poster` = image affichée avant lecture (facultatif). |
 | **Photos des modèles** | Déposer dans `assets/modeles/`, puis renseigner `image` dans la liste `MODELES`. |

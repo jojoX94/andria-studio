@@ -8,9 +8,9 @@ const CONFIG = {
   // Devise affichée après les prix
   devise: "€",
 
-  // Logo : déposez le fichier dans assets/ sous ce nom (PNG, fond transparent si possible).
-  // Tant que le fichier n'existe pas, un monogramme provisoire est affiché.
-  logo: "assets/logo.png",
+  // Logo (repris de la page Facebook). logoMark = monogramme seul, pour l'en-tête et l'icône d'onglet.
+  logo: "assets/logo.jpg",
+  logoMark: "assets/logo-mark.png",
 
   // Portrait de l'artiste (laisser "" pour garder l'emplacement provisoire)
   portrait: "",
