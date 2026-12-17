@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andria Studio — Peintures acryliques, paysages de nuit et de lumière</title>
+<meta name="description" content="Andria Studio : peintures acryliques originales et impressions d'art. Mers sous la lune, voies lactées, aurores boréales, forêts, tournesols et sapins enneigés. Commande sur mesure.">
+<meta property="og:title" content="Andria Studio — Peintures acryliques">
+<meta property="og:description" content="Toiles peintes à la main et impressions d'art : mers de nuit, voies lactées, aurores boréales, forêts, tournesols.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080c18">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#galerie">Aller au contenu</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#accueil" aria-label="Andria Studio — accueil">
+    <span class="brand-mark" id="brandMark" aria-hidden="true"><span>A</span></span>
+    <span class="brand-name">Andria <em>Studio</em></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+    <a href="#univers">L'univers</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#modeles">Modèles</a>
+    <a href="#texture">Art texturé</a>
+    <a class="nav-cta" href="#commande">Commander</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Atelier de peinture acrylique</p>
+    <h1>Des nuits et des lumières, <em>peintes à la main.</em></h1>
+    <p class="hero-sub">Mers sous la lune, voies lactées, aurores boréales, forêts et tournesols. Des toiles originales et des impressions d'art pour habiller votre intérieur.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#galerie">Découvrir la galerie</a>
+      <a class="btn btn-ghost" href="#commande">Commander une œuvre</a>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#univers" aria-label="Faire défiler"><span></span></a>
+</section>
+
+<section class="section univers" id="univers">
+  <div class="wrap univers-grid">
+    <figure class="portrait reveal">
+      <div class="portrait-frame" id="portrait"></div>
+      <figcaption>Andria, dans son atelier</figcaption>
+    </figure>
+    <div class="univers-text reveal">
+      <p class="eyebrow">L'univers</p>
+      <h2>Peindre ce qui se regarde <em>en silence</em></h2>
+      <p class="lead">La lune posée sur la mer. La Voie lactée au-dessus des sapins. Une aurore qui danse, un champ de tournesols tourné vers la lumière.</p>
+      <p>Andria peint à l'acrylique des paysages qui apaisent. Chaque toile est réalisée à la main, couche après couche, jusqu'à ce que la lumière soit juste. Ses œuvres existent en toile originale, peinte sur commande, ou en impression d'art pour un budget plus doux.</p>
+      <ul class="pillars">
+        <li><strong>Acrylique sur toile</strong><span>Des couleurs profondes, peintes à la main.</span></li>
+        <li><strong>Nuit &amp; lumière</strong><span>Lune, étoiles, aurores, forêts, fleurs.</span></li>
+        <li><strong>Sur commande</strong><span>Format et teintes adaptés à votre intérieur.</span></li>
+      </ul>
+      <p class="signature">Andria</p>
+    </div>
+  </div>
+</section>
+
+<section class="section galerie" id="galerie">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Galerie</p>
+      <h2>Œuvres en <em>photos</em> et en <em>vidéos</em></h2>
+      <p>Un aperçu de l'atelier : toiles terminées, détails et moments de création.</p>
+    </div>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filtrer la galerie"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section class="section modeles" id="modeles">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Modèles prêts à commander</p>
+      <h2>Dix paysages, <em>deux façons</em> de les accueillir</h2>
+      <p>Chaque modèle est proposé en <strong>impression d'art</strong>, ou en <strong>toile peinte à la main</strong> sur commande — une pièce unique, réalisée pour vous.</p>
+    </div>
+    <div class="models" id="models"></div>
+    <p class="models-note reveal">Une autre taille, d'autres couleurs, une idée bien à vous ? <a href="#commande" data-type="sur-mesure">Demandez une création sur mesure.</a></p>
+  </div>
+</section>
+
+<section class="section texture" id="texture">
+  <div class="wrap texture-grid">
+    <div class="texture-art reveal" id="textureArt" aria-hidden="true"></div>
+    <div class="reveal">
+      <p class="eyebrow">Bientôt à l'atelier</p>
+      <h2>L'art texturé, <em>la matière pour décor</em></h2>
+      <p class="lead">Reliefs, courbes et tons naturels : une nouvelle collection pensée pour la décoration d'intérieur arrive bientôt.</p>
+      <p>Des pièces sobres et tactiles, à accorder à un salon, une chambre ou une entrée. Les premières créations seront proposées sur commande.</p>
+      <a class="btn btn-line" href="#commande" data-type="texture">Être prévenu·e de la sortie</a>
+    </div>
+  </div>
+</section>
+
+<section class="section commande" id="commande">
+  <div class="wrap commande-grid">
+    <div class="reveal">
+      <p class="eyebrow">Commande &amp; demandes</p>
+      <h2>Parlons de <em>votre toile</em></h2>
+      <p class="lead">Choisissez un modèle ou décrivez votre idée. Andria vous répond personnellement pour confirmer le format, le prix et le délai.</p>
+      <ol class="steps">
+        <li><strong>Vous choisissez</strong><span>Un modèle du catalogue, ou une idée sur mesure.</span></li>
+        <li><strong>On en discute</strong><span>Format, teintes, délai et mode de remise.</span></li>
+        <li><strong>Andria crée</strong><span>Impression d'art ou toile peinte à la main.</span></li>
+        <li><strong>Vous recevez</strong><span>Votre œuvre, prête à être accrochée.</span></li>
+      </ol>
+      <p class="contact-alt">Vous préférez écrire directement ? <a id="fbLink" href="#" target="_blank" rel="noopener">Retrouvez Andria Studio sur Facebook</a>.</p>
+    </div>
+
+    <form class="form reveal" id="orderForm" novalidate>
+      <div class="field">
+        <label for="f-type">Votre demande</label>
+        <select id="f-type" name="type">
+          <option value="modele">Commander un modèle</option>
+          <option value="sur-mesure">Création sur mesure</option>
+          <option value="texture">Art texturé — être prévenu·e</option>
+          <option value="question">Simple question</option>
+        </select>
+      </div>
+      <div class="row" id="modelFields">
+        <div class="field">
+          <label for="f-modele">Modèle</label>
+          <select id="f-modele" name="modele"></select>
+        </div>
+        <div class="field">
+          <label for="f-version">Version</label>
+          <select id="f-version" name="version">
+            <option value="impression">Impression d'art</option>
+            <option value="toile">Toile peinte à la main</option>
+          </select>
+        </div>
+      </div>
+      <p class="recap" id="recap" aria-live="polite"></p>
+      <div class="row">
+        <div class="field">
+          <label for="f-nom">Nom</label>
+          <input id="f-nom" name="nom" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-tel">Téléphone <small>(facultatif)</small></label>
+        <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="f-message">Votre message</label>
+        <textarea id="f-message" name="message" rows="4" placeholder="Format souhaité, couleurs, pièce où elle sera accrochée, date souhaitée…"></textarea>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <button class="btn btn-gold btn-full" type="submit">Envoyer ma demande</button>
+      <p class="form-fine">Sans engagement. Aucun paiement en ligne : le prix final est confirmé avec vous avant toute commande.</p>
+
+      <div class="form-done" id="formDone" hidden>
+        <h3 id="doneTitle"></h3>
+        <p id="doneText"></p>
+        <pre id="doneMsg" hidden></pre>
+        <div class="done-actions" id="doneActions"></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-name footer-brand">Andria <em>Studio</em></p>
+      <p>Peintures acryliques &amp; impressions d'art.</p>
+    </div>
+    <nav aria-label="Pied de page">
+      <a href="#galerie">Galerie</a>
+      <a href="#modeles">Modèles</a>
+      <a href="#commande">Commander</a>
+      <a id="fbLink2" href="#" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+    <p class="copy">© <span id="year"></span> Andria Studio. Toutes les œuvres sont la propriété de l'artiste.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Aperçu de l'œuvre">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Précédent">‹</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Suivant">›</button>
+  <p class="lb-caption" id="lbCaption"></p>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

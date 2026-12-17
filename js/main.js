@@ -1,0 +1,268 @@
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const prix = (n) => `${n}\u00a0${CONFIG.devise}`;
+  const placeholder = (theme, seed, label) =>
+    `${artSVG(theme, seed)}<span class="ph-tag">${label}</span>`;
+
+  /* ---------- Décor ---------- */
+  $("#heroArt").innerHTML = heroSVG();
+  // Sur écran étroit, on recadre la scène pour garder la lune visible
+  const heroSvg = $("#heroArt svg"), narrow = matchMedia("(max-width: 700px)");
+  const frameHero = () => heroSvg.setAttribute("viewBox", narrow.matches ? "798 -70 400 970" : "0 0 1600 900");
+  frameHero();
+  narrow.addEventListener("change", frameHero);
+  $("#textureArt").innerHTML = placeholder("texture", 3, "Collection à venir");
+  $("#portrait").innerHTML = CONFIG.portrait
+    ? `<img src="${esc(CONFIG.portrait)}" alt="Portrait d'Andria">`
+    : `${artSVG("voie", 11)}<span class="ph-tag">Portrait à venir</span>`;
+  $("#year").textContent = new Date().getFullYear();
+  $$("#fbLink, #fbLink2").forEach((a) => (a.href = CONFIG.facebook));
+
+  /* ---------- Logo (monogramme provisoire si le fichier manque) ---------- */
+  const logo = new Image();
+  logo.onload = () => {
+    const mark = $("#brandMark");
+    mark.classList.add("has-logo");
+    mark.innerHTML = "";
+    logo.alt = "";
+    mark.appendChild(logo);
+  };
+  logo.src = CONFIG.logo;
+
+  /* ---------- Navigation ---------- */
+  const nav = $("#nav"), toggle = $("#navToggle");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+  $$("#navLinks a").forEach((a) => a.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  }));
+
+  /* ---------- Galerie ---------- */
+  const gallery = $("#gallery"), filters = $("#filters");
+  const usedThemes = Object.keys(THEMES).filter((t) => GALERIE.some((g) => g.theme === t));
+  const filterList = [["tous", "Tout"], ...usedThemes.map((t) => [t, THEMES[t]]), ["video", "Vidéos"]];
+  filters.innerHTML = filterList
+    .map(([k, l], i) => `<button type="button" class="chip${i ? "" : " active"}" data-filter="${k}" aria-pressed="${!i}">${esc(l)}</button>`)
+    .join("");
+
+  const mediaThumb = (g, i) => {
+    if (g.type === "video") {
+      if (g.poster) return `<img src="${esc(g.poster)}" alt="${esc(g.titre)}" loading="lazy">`;
+      if (g.src) return `<video src="${esc(g.src)}#t=0.1" muted playsinline preload="metadata"></video>`;
+      return placeholder(g.theme, i + 1, "Vidéo à venir");
+    }
+    return g.src ? `<img src="${esc(g.src)}" alt="${esc(g.titre)}" loading="lazy">` : placeholder(g.theme, i + 1, "Photo à venir");
+  };
+  gallery.innerHTML = GALERIE.map((g, i) => `
+    <button type="button" class="tile reveal${[0, 5, 6, 11].includes(i % 12) ? " tall" : ""}" data-i="${i}" data-theme="${g.theme}" data-type="${g.type}">
+      ${mediaThumb(g, i)}
+      ${g.type === "video" ? '<span class="play" aria-hidden="true"></span>' : ""}
+      <span class="tile-cap"><em>${esc(THEMES[g.theme] || "")}${g.type === "video" ? " · Vidéo" : ""}</em>${esc(g.titre)}</span>
+    </button>`).join("");
+
+  let visible = GALERIE.map((_, i) => i);
+  filters.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    const k = b.dataset.filter;
+    $$(".chip", filters).forEach((c) => {
+      c.classList.toggle("active", c === b);
+      c.setAttribute("aria-pressed", c === b);
+    });
+    visible = [];
+    $$(".tile", gallery).forEach((t) => {
+      const show = k === "tous" || (k === "video" ? t.dataset.type === "video" : t.dataset.theme === k);
+      t.hidden = !show;
+      if (show) visible.push(+t.dataset.i);
+    });
+  });
+
+  /* ---------- Visionneuse ---------- */
+  const lb = $("#lightbox"), stage = $("#lbStage"), cap = $("#lbCaption");
+  let current = 0;
+  const show = (i) => {
+    current = i;
+    const g = GALERIE[i];
+    if (g.type === "video" && g.src)
+      stage.innerHTML = `<video src="${esc(g.src)}" ${g.poster ? `poster="${esc(g.poster)}"` : ""} controls autoplay playsinline></video>`;
+    else if (g.type === "photo" && g.src) stage.innerHTML = `<img src="${esc(g.src)}" alt="${esc(g.titre)}">`;
+    else stage.innerHTML = `<div class="lb-ph">${placeholder(g.theme, i + 1, g.type === "video" ? "Vidéo à venir" : "Photo à venir")}</div>`;
+    cap.innerHTML = `<em>${esc(THEMES[g.theme] || "")}</em> ${esc(g.titre)}`;
+  };
+  const step = (d) => {
+    const p = visible.indexOf(current);
+    show(visible[(p + d + visible.length) % visible.length]);
+  };
+  gallery.addEventListener("click", (e) => {
+    const t = e.target.closest(".tile");
+    if (!t) return;
+    show(+t.dataset.i);
+    lb.showModal();
+  });
+  $("#lbClose").addEventListener("click", () => lb.close());
+  $("#lbPrev").addEventListener("click", () => step(-1));
+  $("#lbNext").addEventListener("click", () => step(1));
+  lb.addEventListener("click", (e) => e.target === lb && lb.close());
+  lb.addEventListener("close", () => (stage.innerHTML = ""));
+  lb.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+
+  /* ---------- Modèles ---------- */
+  $("#models").innerHTML = MODELES.map((m, i) => `
+    <article class="model reveal">
+      <div class="model-img">
+        ${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.titre)}" loading="lazy">` : placeholder(m.theme, i + 31, "Photo à venir")}
+      </div>
+      <div class="model-body">
+        <p class="model-num">N° ${String(i + 1).padStart(2, "0")} · ${esc(THEMES[m.theme] || "")}</p>
+        <h3>${esc(m.titre)}</h3>
+        <p class="model-desc">${esc(m.description)}</p>
+        <p class="model-format">${esc(m.format)}</p>
+        <div class="offers">
+          <a class="offer" href="#commande" data-model="${m.id}" data-version="impression">
+            <span>Impression d'art</span><strong>${prix(m.prixImpression)}</strong>
+          </a>
+          <a class="offer offer-toile" href="#commande" data-model="${m.id}" data-version="toile">
+            <span>Toile peinte à la main<small>sur commande</small></span><strong>${prix(m.prixToile)}</strong>
+          </a>
+        </div>
+      </div>
+    </article>`).join("");
+
+  /* ---------- Formulaire ---------- */
+  const form = $("#orderForm"), fType = $("#f-type"), fModele = $("#f-modele"), fVersion = $("#f-version");
+  const recap = $("#recap"), modelFields = $("#modelFields"), err = $("#formError"), done = $("#formDone");
+  fModele.innerHTML = MODELES.map((m) => `<option value="${m.id}">${esc(m.titre)} — ${esc(m.format)}</option>`).join("");
+
+  const updateForm = () => {
+    const isModel = fType.value === "modele";
+    modelFields.hidden = !isModel;
+    recap.hidden = !isModel;
+    if (!isModel) return;
+    const m = MODELES.find((x) => x.id === fModele.value);
+    const toile = fVersion.value === "toile";
+    recap.innerHTML = `<span>${esc(m.titre)} · ${esc(m.format)} · ${toile ? "toile peinte à la main" : "impression d'art"}</span><strong>${prix(toile ? m.prixToile : m.prixImpression)}</strong>`;
+  };
+  [fType, fModele, fVersion].forEach((el) => el.addEventListener("change", updateForm));
+  updateForm();
+
+  document.addEventListener("click", (e) => {
+    const offer = e.target.closest("[data-model]");
+    const typed = e.target.closest("a[data-type]");
+    if (offer) {
+      fType.value = "modele";
+      fModele.value = offer.dataset.model;
+      fVersion.value = offer.dataset.version;
+    } else if (typed) fType.value = typed.dataset.type;
+    else return;
+    done.hidden = true;
+    updateForm();
+  });
+
+  const buildMessage = (d) => {
+    const typeLabel = fType.options[fType.selectedIndex].text;
+    const lines = [`Demande : ${typeLabel}`];
+    if (d.type === "modele") {
+      const m = MODELES.find((x) => x.id === d.modele);
+      const toile = d.version === "toile";
+      lines.push(`Modèle : ${m.titre} (${m.format})`, `Version : ${toile ? "Toile peinte à la main" : "Impression d'art"} — ${toile ? m.prixToile : m.prixImpression} ${CONFIG.devise}`);
+    }
+    lines.push(`Nom : ${d.nom}`, `E-mail : ${d.email}`);
+    if (d.tel) lines.push(`Téléphone : ${d.tel}`);
+    if (d.message) lines.push("", d.message);
+    return lines.join("\n");
+  };
+
+  const showDone = (title, text, msg, actions = "") => {
+    $("#doneTitle").textContent = title;
+    $("#doneText").textContent = text;
+    const pre = $("#doneMsg");
+    pre.hidden = !msg;
+    pre.textContent = msg || "";
+    $("#doneActions").innerHTML = actions;
+    done.hidden = false;
+    done.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    Object.keys(d).forEach((k) => (d[k] = d[k].trim()));
+    err.hidden = true;
+    if (!d.nom || !/^\S+@\S+\.\S+$/.test(d.email)) {
+      err.textContent = "Merci d'indiquer votre nom et une adresse e-mail valide pour qu'Andria puisse vous répondre.";
+      err.hidden = false;
+      (d.nom ? $("#f-email") : $("#f-nom")).focus();
+      return;
+    }
+    const msg = buildMessage(d);
+    const subject = `Andria Studio — ${fType.options[fType.selectedIndex].text}`;
+
+    if (CONFIG.formEndpoint) {
+      const btn = $("button[type=submit]", form);
+      btn.disabled = true;
+      try {
+        const res = await fetch(CONFIG.formEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...d, _subject: subject, resume: msg }),
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        updateForm();
+        showDone("Merci, votre demande est envoyée.", "Andria vous répondra personnellement très bientôt.");
+      } catch {
+        err.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez-nous sur Facebook.";
+        err.hidden = false;
+      }
+      btn.disabled = false;
+      return;
+    }
+    if (CONFIG.email) {
+      location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+      showDone("Votre e-mail est prêt.", "Votre messagerie vient de s'ouvrir avec la demande pré-remplie : il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, copiez le message ci-dessous.", msg,
+        `<button type="button" class="btn btn-line" id="copyMsg">Copier le message</button>`);
+      return;
+    }
+    showDone("Votre demande est prête.", "Copiez ce message et envoyez-le à Andria Studio sur Facebook : elle vous répondra personnellement.", msg,
+      `<button type="button" class="btn btn-gold" id="copyMsg">Copier le message</button>
+       <a class="btn btn-line" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener">Ouvrir la page Facebook</a>`);
+  });
+
+  done.addEventListener("click", async (e) => {
+    if (e.target.id !== "copyMsg") return;
+    const text = $("#doneMsg").textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const r = document.createRange();
+      r.selectNodeContents($("#doneMsg"));
+      getSelection().removeAllRanges();
+      getSelection().addRange(r);
+      document.execCommand("copy");
+    }
+    e.target.textContent = "Message copié ✓";
+  });
+
+  /* ---------- Apparition au défilement ---------- */
+  const els = $$(".reveal");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => io.observe(el));
+  } else els.forEach((el) => el.classList.add("in"));
+})();
