@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andria Studio — Peintures acryliques, paysages de nuit et de lumière</title>
-<meta name="description" content="Andria Studio : peintures acryliques originales et impressions d'art. Mers sous la lune, voies lactées, aurores boréales, forêts, tournesols et sapins enneigés. Commande sur mesure.">
+<meta name="description" content="Andria Studio : peintures acryliques originales et impressions d'art. Mers sous la lune, voies lactées, aurores boréales, forêts, tournesols et sapins enneigés. Personnalisation et commande sur mesure.">
 <meta property="og:title" content="Andria Studio — Peintures acryliques">
 <meta property="og:description" content="Toiles peintes à la main et impressions d'art : mers de nuit, voies lactées, aurores boréales, forêts, tournesols.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#080c18">
+<meta property="og:image" content="assets/logo.jpg">
+<meta name="theme-color" content="#faf7f1">
 <link rel="icon" href="assets/logo-mark.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#galerie">Aller au contenu</a>
+<a class="skip" href="#modeles">Aller au contenu</a>
 
 <header class="nav" id="nav">
   <a class="brand" href="#accueil" aria-label="Andria Studio — accueil">
@@ -25,31 +26,72 @@
   </a>
   <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu"><span></span><span></span></button>
   <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
-    <a href="#univers">L'univers</a>
-    <a href="#galerie">Galerie</a>
     <a href="#modeles">Modèles</a>
-    <a href="#configurateur">Personnaliser</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#univers">L'artiste</a>
     <a href="#texture">Art texturé</a>
+    <a href="#configurateur">Personnaliser</a>
+    <a href="#contact">Contact</a>
     <a class="nav-cta" href="#commande">Commander</a>
   </nav>
 </header>
 
 <main>
+<!-- 1 · Accueil : toiles mises en situation -->
 <section class="hero" id="accueil">
-  <div class="hero-art" id="heroArt" aria-hidden="true"></div>
-  <div class="hero-veil" aria-hidden="true"></div>
-  <div class="hero-content">
-    <p class="eyebrow">Atelier de peinture acrylique</p>
-    <h1>Des nuits et des lumières, <em>peintes à la main.</em></h1>
-    <p class="hero-sub">Mers sous la lune, voies lactées, aurores boréales, forêts et tournesols. Des toiles originales et des impressions d'art pour habiller votre intérieur.</p>
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="#galerie">Découvrir la galerie</a>
-      <a class="btn btn-ghost" href="#commande">Commander une œuvre</a>
+  <div class="hero-carousel" id="hero" role="region" aria-roledescription="carrousel" aria-label="Toiles mises en situation dans des intérieurs" tabindex="0">
+    <div class="slides" id="heroSlides"></div>
+
+    <div class="hero-card">
+      <p class="eyebrow">Atelier de peinture acrylique</p>
+      <h1>Des paysages peints à la main, <em>pour votre intérieur</em></h1>
+      <p class="hero-cap"><strong id="heroCapTitle"></strong><span id="heroCapMeta"></span></p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#modeles">Voir les modèles</a>
+        <a class="btn btn-line" href="#configurateur" id="heroCapLink">Personnaliser</a>
+      </div>
+    </div>
+
+    <button class="hero-arrow hero-prev" id="heroPrev" type="button" aria-label="Diapositive précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="hero-arrow hero-next" id="heroNext" type="button" aria-label="Diapositive suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="hero-ui">
+      <div class="hero-dots" id="heroDots"></div>
+      <button class="hero-play" id="heroPlay" type="button" aria-label="Mettre le défilement en pause"><span></span></button>
     </div>
   </div>
-  <a class="hero-scroll" href="#univers" aria-label="Faire défiler"><span></span></a>
 </section>
 
+<!-- 2 · Modèles : carrousel horizontal -->
+<section class="section modeles" id="modeles">
+  <div class="wrap section-head split">
+    <div>
+      <p class="eyebrow">Modèles prêts à commander</p>
+      <h2>Dix paysages, <em>deux façons</em> de les accueillir</h2>
+      <p>En <strong>impression d'art</strong>, ou en <strong>toile peinte à la main</strong> sur commande — une pièce unique, réalisée pour vous.</p>
+    </div>
+    <div class="rail-nav">
+      <button type="button" id="modelsPrev" aria-label="Modèles précédents" aria-controls="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="modelsNext" aria-label="Modèles suivants" aria-controls="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="models" id="models" role="region" aria-label="Liste des modèles, défilement horizontal" tabindex="0"></div>
+  <p class="wrap models-note">Une autre taille, d'autres couleurs, une idée bien à vous ? <a href="#commande" data-type="sur-mesure">Demandez une création sur mesure.</a></p>
+</section>
+
+<!-- 3 · Galerie -->
+<section class="section galerie" id="galerie">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Galerie</p>
+      <h2>Œuvres en <em>photos</em> et en <em>vidéos</em></h2>
+      <p>Un aperçu de l'atelier : toiles terminées, détails et moments de création.</p>
+    </div>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filtrer la galerie"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- 4 · L'artiste -->
 <section class="section univers" id="univers">
   <div class="wrap univers-grid">
     <figure class="portrait reveal">
@@ -57,7 +99,7 @@
       <figcaption>Andria, dans son atelier</figcaption>
     </figure>
     <div class="univers-text reveal">
-      <p class="eyebrow">L'univers</p>
+      <p class="eyebrow">L'artiste</p>
       <h2>Peindre ce qui se regarde <em>en silence</em></h2>
       <p class="lead">La lune posée sur la mer. La Voie lactée au-dessus des sapins. Une aurore qui danse, un champ de tournesols tourné vers la lumière.</p>
       <p>Andria peint à l'acrylique des paysages qui apaisent. Chaque toile est réalisée à la main, couche après couche, jusqu'à ce que la lumière soit juste. Ses œuvres existent en toile originale, peinte sur commande, ou en impression d'art pour un budget plus doux.</p>
@@ -71,30 +113,21 @@
   </div>
 </section>
 
-<section class="section galerie" id="galerie">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Galerie</p>
-      <h2>Œuvres en <em>photos</em> et en <em>vidéos</em></h2>
-      <p>Un aperçu de l'atelier : toiles terminées, détails et moments de création.</p>
+<!-- 5 · Art texturé -->
+<section class="section texture" id="texture">
+  <div class="wrap texture-grid">
+    <div class="reveal">
+      <p class="eyebrow">Bientôt à l'atelier</p>
+      <h2>L'art texturé, <em>la matière pour décor</em></h2>
+      <p class="lead">Reliefs, courbes et tons naturels : une nouvelle collection pensée pour la décoration d'intérieur arrive bientôt.</p>
+      <p>Des pièces sobres et tactiles, à accorder à un salon, une chambre ou une entrée. Les premières créations seront proposées sur commande.</p>
+      <a class="btn btn-line" href="#commande" data-type="texture">Être prévenu·e de la sortie</a>
     </div>
-    <div class="filters reveal" id="filters" role="group" aria-label="Filtrer la galerie"></div>
-    <div class="gallery" id="gallery"></div>
+    <div class="texture-art reveal" id="textureArt" aria-hidden="true"></div>
   </div>
 </section>
 
-<section class="section modeles" id="modeles">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Modèles prêts à commander</p>
-      <h2>Dix paysages, <em>deux façons</em> de les accueillir</h2>
-      <p>Chaque modèle est proposé en <strong>impression d'art</strong>, ou en <strong>toile peinte à la main</strong> sur commande — une pièce unique, réalisée pour vous.</p>
-    </div>
-    <div class="models" id="models"></div>
-    <p class="models-note reveal">Une autre taille, d'autres couleurs, une idée bien à vous ? <a href="#commande" data-type="sur-mesure">Demandez une création sur mesure.</a></p>
-  </div>
-</section>
-
+<!-- 6 · Configurateur -->
 <section class="section cfg" id="configurateur">
   <div class="wrap">
     <div class="section-head reveal">
@@ -154,19 +187,7 @@
   </div>
 </section>
 
-<section class="section texture" id="texture">
-  <div class="wrap texture-grid">
-    <div class="texture-art reveal" id="textureArt" aria-hidden="true"></div>
-    <div class="reveal">
-      <p class="eyebrow">Bientôt à l'atelier</p>
-      <h2>L'art texturé, <em>la matière pour décor</em></h2>
-      <p class="lead">Reliefs, courbes et tons naturels : une nouvelle collection pensée pour la décoration d'intérieur arrive bientôt.</p>
-      <p>Des pièces sobres et tactiles, à accorder à un salon, une chambre ou une entrée. Les premières créations seront proposées sur commande.</p>
-      <a class="btn btn-line" href="#commande" data-type="texture">Être prévenu·e de la sortie</a>
-    </div>
-  </div>
-</section>
-
+<!-- 7 · Commande -->
 <section class="section commande" id="commande">
   <div class="wrap commande-grid">
     <div class="reveal">
@@ -179,7 +200,6 @@
         <li><strong>Andria crée</strong><span>Impression d'art ou toile peinte à la main.</span></li>
         <li><strong>Vous recevez</strong><span>Votre œuvre, prête à être accrochée.</span></li>
       </ol>
-      <p class="contact-alt">Vous préférez écrire directement ? <a id="fbLink" href="#" target="_blank" rel="noopener">Retrouvez Andria Studio sur Facebook</a>.</p>
     </div>
 
     <form class="form reveal" id="orderForm" novalidate>
@@ -241,22 +261,33 @@
     </form>
   </div>
 </section>
+
+<!-- 8 · Contact -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-inner reveal">
+    <img class="contact-logo" id="footLogo" alt="Logo Andria Studio" width="150" height="150">
+    <p class="eyebrow center">Contact</p>
+    <h2>Une question, <em>une envie&nbsp;?</em></h2>
+    <p class="lead">Écrivez à Andria : elle répond personnellement à chaque message.</p>
+    <div class="contact-actions">
+      <a class="btn btn-gold" href="#commande" data-type="question">Écrire un message</a>
+      <a class="btn btn-line" id="fbLink" href="#" target="_blank" rel="noopener">Andria Studio sur Facebook</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div>
-      <img class="footer-logo" id="footLogo" alt="Logo Andria Studio" width="120" height="120">
-      <p class="brand-name footer-brand">Andria <em>Studio</em></p>
-      <p>Peintures acryliques &amp; impressions d'art.</p>
-    </div>
+    <p class="brand-name footer-brand">Andria <em>Studio</em></p>
     <nav aria-label="Pied de page">
-      <a href="#galerie">Galerie</a>
       <a href="#modeles">Modèles</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#configurateur">Personnaliser</a>
       <a href="#commande">Commander</a>
       <a id="fbLink2" href="#" target="_blank" rel="noopener">Facebook</a>
     </nav>
-    <p class="copy">© <span id="year"></span> Andria Studio. Toutes les œuvres sont la propriété de l'artiste.</p>
+    <p class="copy">© <span id="year"></span> Andria Studio. Toutes les œuvres sont la propriété de l'artiste. Photos d'intérieurs : Unsplash.</p>
   </div>
 </footer>
 

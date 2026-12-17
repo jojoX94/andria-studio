@@ -8,18 +8,74 @@
     `${artSVG(theme, seed)}<span class="ph-tag">${label}</span>`;
 
   /* ---------- Décor ---------- */
-  $("#heroArt").innerHTML = heroSVG();
-  // Sur écran étroit, on recadre la scène pour garder la lune visible
-  const heroSvg = $("#heroArt svg"), narrow = matchMedia("(max-width: 700px)");
-  const frameHero = () => heroSvg.setAttribute("viewBox", narrow.matches ? "798 -70 400 970" : "0 0 1600 900");
-  frameHero();
-  narrow.addEventListener("change", frameHero);
   $("#textureArt").innerHTML = placeholder("texture", 3, "Collection à venir");
   $("#portrait").innerHTML = CONFIG.portrait
     ? `<img src="${esc(CONFIG.portrait)}" alt="Portrait d'Andria">`
     : `${artSVG("voie", 11)}<span class="ph-tag">Portrait à venir</span>`;
   $("#year").textContent = new Date().getFullYear();
-  $$("#fbLink, #fbLink2").forEach((a) => (a.href = CONFIG.facebook));
+  $$("#fbLink, #fbLink2, #fbLink3").forEach((a) => (a.href = CONFIG.facebook));
+  const modelArt = (m) => (m.image ? `<img src="${esc(m.image)}" alt="">` : artSVG(m.theme, MODELES.indexOf(m) + 31));
+
+  /* ---------- Accueil : carrousel de mises en situation ---------- */
+  (function hero() {
+    const root = $("#hero"), track = $("#heroSlides"), dots = $("#heroDots"), playBtn = $("#heroPlay");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const n = ACCUEIL.length;
+    track.innerHTML = ACCUEIL.map((sl, i) => {
+      const m = MODELES.find((x) => x.id === sl.modele) || MODELES[0], c = sl.cadre;
+      const hang = c ? `<div class="hang" style="--x:${c.x}%;--y:${c.y}%;--w:${c.l}%;--r:${c.ratio};--xm:${(((c.x / 100 - sl.mobileX) * 16) / 7.2 * 100).toFixed(2)}%;--wm:${((c.l * 16) / 7.2).toFixed(2)}%">${modelArt(m)}</div>` : "";
+      return `<div class="slide${i ? "" : " active"}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} sur ${n} : ${esc(m.titre)}"${i ? ' aria-hidden="true"' : ""}>
+        <div class="scene"><picture>
+          <source media="(max-width: 700px)" srcset="${esc(sl.photoMobile || sl.photo)}">
+          <img src="${esc(sl.photo)}" alt="${esc(sl.alt)}, avec la toile « ${esc(m.titre)} » au mur" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+        </picture>${hang}</div></div>`;
+    }).join("");
+    dots.innerHTML = ACCUEIL.map((_, i) => `<button type="button" aria-label="Diapositive ${i + 1}"></button>`).join("");
+    const slides = $$(".slide", track), dotEls = $$("button", dots);
+    let cur = 0, timer = null, playing = !reduce;
+    const go = (i) => {
+      cur = (i + n) % n;
+      slides.forEach((s, k) => {
+        s.classList.toggle("active", k === cur);
+        k === cur ? s.removeAttribute("aria-hidden") : s.setAttribute("aria-hidden", "true");
+      });
+      dotEls.forEach((d, k) => (k === cur ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+      const m = MODELES.find((x) => x.id === ACCUEIL[cur].modele) || MODELES[0];
+      $("#heroCapTitle").textContent = m.titre;
+      $("#heroCapMeta").textContent = `${THEMES[m.theme]} · ${m.format} · dès ${prix(m.prixImpression)}`;
+      $("#heroCapLink").dataset.cfg = m.id;
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { stop(); if (playing) timer = setInterval(() => go(cur + 1), 6500); };
+    const setPlaying = (v) => {
+      playing = v;
+      playBtn.classList.toggle("paused", !v);
+      playBtn.setAttribute("aria-label", v ? "Mettre le défilement en pause" : "Relancer le défilement");
+      track.setAttribute("aria-live", v ? "off" : "polite");
+      start();
+    };
+    $("#heroPrev").addEventListener("click", () => { go(cur - 1); start(); });
+    $("#heroNext").addEventListener("click", () => { go(cur + 1); start(); });
+    dots.addEventListener("click", (e) => { const k = dotEls.indexOf(e.target); if (k > -1) { go(k); start(); } });
+    playBtn.addEventListener("click", () => setPlaying(!playing));
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { go(cur - 1); start(); }
+      if (e.key === "ArrowRight") { go(cur + 1); start(); }
+    });
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", start);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    let x0 = null;
+    track.addEventListener("pointerdown", (e) => (x0 = e.clientX));
+    track.addEventListener("pointerup", (e) => {
+      if (x0 !== null && Math.abs(e.clientX - x0) > 45) { go(cur + (e.clientX < x0 ? 1 : -1)); start(); }
+      x0 = null;
+    });
+    go(0);
+    setPlaying(playing);
+  })();
 
   /* ---------- Logo (monogramme de secours si le fichier manque) ---------- */
   const logo = new Image();
@@ -66,7 +122,7 @@
     return g.src ? `<img src="${esc(g.src)}" alt="${esc(g.titre)}" loading="lazy">` : placeholder(g.theme, i + 1, "Photo à venir");
   };
   gallery.innerHTML = GALERIE.map((g, i) => `
-    <button type="button" class="tile reveal${[0, 5, 6, 11].includes(i % 12) ? " tall" : ""}" data-i="${i}" data-theme="${g.theme}" data-type="${g.type}">
+    <button type="button" class="tile reveal${[0, 3, 6, 9].includes(i % 12) ? " tall" : ""}" data-i="${i}" data-theme="${g.theme}" data-type="${g.type}">
       ${mediaThumb(g, i)}
       ${g.type === "video" ? '<span class="play" aria-hidden="true"></span>' : ""}
       <span class="tile-cap"><em>${esc(THEMES[g.theme] || "")}${g.type === "video" ? " · Vidéo" : ""}</em>${esc(g.titre)}</span>
@@ -123,7 +179,7 @@
 
   /* ---------- Modèles ---------- */
   $("#models").innerHTML = MODELES.map((m, i) => `
-    <article class="model reveal">
+    <article class="model">
       <div class="model-img">
         ${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.titre)}" loading="lazy">` : placeholder(m.theme, i + 31, "Photo à venir")}
       </div>
@@ -143,6 +199,42 @@
         <a class="model-custom" href="#configurateur" data-cfg="${m.id}">Personnaliser ce modèle</a>
       </div>
     </article>`).join("");
+
+  /* ---------- Modèles : carrousel horizontal ---------- */
+  (function modelsCarousel() {
+    const track = $("#models"), prev = $("#modelsPrev"), next = $("#modelsNext");
+    const stepW = () => { const c = $(".model", track); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 300; };
+    const move = (d) => track.scrollBy({ left: d * stepW() * (innerWidth > 900 ? 2 : 1), behavior: "smooth" });
+    const sync = () => {
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+    };
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    track.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    track.addEventListener("keydown", (e) => {
+      if (e.target !== track) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
+    });
+    // Glisser à la souris
+    let down = false, startX = 0, startL = 0, moved = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = false; startX = e.clientX; startL = track.scrollLeft;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) { moved = true; track.classList.add("dragging"); }
+      if (moved) track.scrollLeft = startL - dx;
+    });
+    window.addEventListener("pointerup", () => { down = false; setTimeout(() => track.classList.remove("dragging"), 0); });
+    track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    track.addEventListener("dragstart", (e) => e.preventDefault());
+    sync();
+  })();
 
   /* ---------- Formulaire ---------- */
   const form = $("#orderForm"), fType = $("#f-type"), fModele = $("#f-modele"), fVersion = $("#f-version");

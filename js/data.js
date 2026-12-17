@@ -26,6 +26,39 @@ const CONFIG = {
   formEndpoint: "",
 };
 
+/* ------------------------------------------------------------
+   ACCUEIL — CARROUSEL « MISES EN SITUATION »
+   Chaque diapositive = une photo de salon + une toile accrochée au mur.
+   modele : id d'un modèle de la liste MODELES (sa photo est utilisée dès qu'elle existe)
+   cadre  : position de la toile sur la photo 16:9, en % (x = bord gauche, y = bord haut,
+            l = largeur) ; ratio = largeur / hauteur de la toile
+   mobileX: bord gauche du recadrage portrait, en fraction de la largeur de la photo 16:9
+   Pour utiliser une vraie photo de la toile accrochée chez un client, renseigner
+   photo / photoMobile et retirer « cadre ».
+
+   CRÉDITS — photos de salons : Unsplash (licence Unsplash, usage commercial autorisé,
+   attribution non obligatoire). Fichiers recadrés et compressés dans assets/salons/.
+   Les noms des photographes sont à ajouter ici (recherche inversée sur unsplash.com) :
+     cuir.jpg     → https://images.unsplash.com/photo-1540574163026-643ea20ade25
+     velours.jpg  → https://images.unsplash.com/photo-1555041469-a586c61ea9bc
+     clair.jpg    → https://images.unsplash.com/photo-1513694203232-719a280e022f
+     fauteuil.jpg → https://images.unsplash.com/photo-1586023492125-27b2c045efd7
+   ------------------------------------------------------------ */
+const ACCUEIL = [
+  { photo: "assets/salons/cuir.jpg", photoMobile: "assets/salons/cuir-mobile.jpg", mobileX: 0.275,
+    alt: "Salon clair avec un canapé en cuir fauve",
+    modele: "clair-de-lune", cadre: { x: 42.5, y: 9, l: 15, ratio: 0.8 } },
+  { photo: "assets/salons/clair.jpg", photoMobile: "assets/salons/clair-mobile.jpg", mobileX: 0.225,
+    alt: "Pièce lumineuse avec une plante, un bouquet de pampa et une commode blanche",
+    modele: "aurore-boreale", cadre: { x: 37, y: 6, l: 16, ratio: 0.8 } },
+  { photo: "assets/salons/velours.jpg", photoMobile: "assets/salons/velours-mobile.jpg", mobileX: 0.275,
+    alt: "Salon épuré avec un canapé en velours vert",
+    modele: "tournesols", cadre: { x: 43, y: 7, l: 14, ratio: 0.8 } },
+  { photo: "assets/salons/fauteuil.jpg", photoMobile: "assets/salons/fauteuil-mobile.jpg", mobileX: 0.325,
+    alt: "Coin lecture avec un fauteuil jaune et un lampadaire doré",
+    modele: "voie-lactee", cadre: { x: 45.2, y: 8, l: 19.6, ratio: 0.735 } },
+];
+
 /* Thèmes (servent aux filtres et aux visuels provisoires) */
 const THEMES = {
   mer: "Mers de nuit",

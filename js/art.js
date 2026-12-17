@@ -142,27 +142,4 @@
     const draw = scenes[theme] || scenes.mer;
     return `<svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visuel provisoire">${draw(rng(seed * 7919), id)}</svg>`;
   };
-
-  /* Grande scène d'accueil : mer de nuit, lune et voile d'aurore */
-  window.heroSVG = function () {
-    const r = rng(42);
-    let refl = "";
-    for (let i = 0; i < 22; i++) {
-      const y = 628 + i * 12, w = 30 + i * 13 + r() * 40;
-      refl += `<rect x="${f(1180 - w / 2 + (r() - 0.5) * 24)}" y="${y}" width="${f(w)}" height="${(1.6 + i * 0.16).toFixed(1)}" rx="1.5" fill="#f1dfb4" opacity="${(0.7 - i * 0.026).toFixed(2)}"/>`;
-    }
-    return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>${grad("hs", [[0, "#04060f"], [0.5, "#0c1836"], [1, "#274572"]])}${grad("hw", [[0, "#16294d"], [1, "#03050c"]])}
-      <radialGradient id="hg"><stop offset="0" stop-color="#f6e7c0" stop-opacity=".5"/><stop offset="1" stop-color="#f6e7c0" stop-opacity="0"/></radialGradient>
-      <filter id="hb"><feGaussianBlur stdDeviation="40"/></filter></defs>
-      <rect y="-300" width="1600" height="301" fill="#04060f"/><rect width="1600" height="900" fill="url(#hs)"/>
-      <path d="M-50 380 C300 120,600 420,900 240 S1500 160,1700 300 L1700 480 C1300 380,1000 520,700 440 S200 420,-50 560Z" fill="#3fd0a8" opacity=".13" filter="url(#hb)"/>
-      <path d="M-50 300 C350 200,700 300,1000 180 S1500 260,1700 180 L1700 320 C1300 380,900 320,600 380 S150 340,-50 420Z" fill="#8f6be8" opacity=".1" filter="url(#hb)"/>
-      <g class="twinkle">${stars(r, 260, 1600, 600)}</g>
-      <circle cx="1180" cy="270" r="300" fill="url(#hg)"/>
-      <circle cx="1180" cy="270" r="74" fill="#f6ebcf"/>
-      <circle cx="1158" cy="252" r="14" fill="#e6d6ae" opacity=".5"/><circle cx="1204" cy="292" r="9" fill="#e6d6ae" opacity=".45"/>
-      <rect y="620" width="1600" height="280" fill="url(#hw)"/>${refl}
-    </svg>`;
-  };
 })();
