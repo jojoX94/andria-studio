@@ -33,15 +33,15 @@ Le site est publié après une minute environ à l'adresse indiquée sur cette p
 
 Tant qu'un fichier n'est pas renseigné, un visuel provisoire dessiné (étiquette « Photo à venir ») s'affiche à sa place.
 
-### Carrousel d'accueil (toiles mises en situation)
+### Carrousel d'accueil et visuels d'ambiance
 
-Liste `ACCUEIL` dans `js/data.js` : chaque diapositive associe une photo de salon (`assets/salons/`) à un
-modèle. La toile est posée sur le mur par le site (`cadre` : position en %), donc dès qu'un modèle a sa
-vraie photo (`image` dans `MODELES`), elle apparaît aussi dans le salon. Pour une vraie photo d'une toile
-accrochée, renseigner `photo` (16:9, ~2000 px de large) et `photoMobile` (portrait 4:5) et retirer `cadre`.
+Liste `ACCUEIL` dans `js/data.js` : chaque diapositive est une image d'intérieur où la toile est déjà
+dans la scène (`photo` en 16:9, `photoMobile` en portrait 4:5) et un modèle affiché en légende.
+Les autres visuels d'ambiance se règlent dans `CONFIG` : `portrait`, `imageTexture`, `imageGalerie`,
+`imageCommande`.
 
-Photos de salons : Unsplash (licence Unsplash, usage commercial autorisé). Les adresses sources sont
-notées dans `js/data.js` ; les noms des photographes restent à ajouter.
+Les images du dossier `assets/ambiance/` ont été générées avec Nano Banana (Higgsfield). Ce ne sont pas
+des photos des toiles réelles : elles sont à remplacer par de vraies photos dès que possible.
 
 ### Configurateur (« Personnaliser »)
 
@@ -74,5 +74,5 @@ css/style.css     mise en forme
 js/data.js        contenu : réglages, galerie, modèles, prix
 js/art.js         visuels provisoires (dessinés en SVG)
 js/main.js        galerie, visionneuse, configurateur, formulaire
-assets/           logo, photos, vidéos (salons/ = photos d'intérieurs de l'accueil)
+assets/           logo, photos, vidéos (ambiance/ = visuels d'ambiance générés)
 ```

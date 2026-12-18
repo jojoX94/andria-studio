@@ -8,9 +8,18 @@
     `${artSVG(theme, seed)}<span class="ph-tag">${label}</span>`;
 
   /* ---------- Décor ---------- */
-  $("#textureArt").innerHTML = placeholder("texture", 3, "Collection à venir");
+  $("#textureArt").innerHTML = CONFIG.imageTexture
+    ? `<img src="${esc(CONFIG.imageTexture)}" alt="" loading="lazy">`
+    : placeholder("texture", 3, "Collection à venir");
+  const optional = (sel, src, alt) => {
+    const el = $(sel);
+    if (src) el.innerHTML = `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+    else el.remove();
+  };
+  optional("#galleryBanner", CONFIG.imageGalerie, "Cinq petites toiles alignées sur un mur clair, au-dessus d'un banc en bois");
+  optional("#orderImage", CONFIG.imageCommande, "Une toile emballée avec soin dans du papier kraft, nouée d'une ficelle");
   $("#portrait").innerHTML = CONFIG.portrait
-    ? `<img src="${esc(CONFIG.portrait)}" alt="Portrait d'Andria">`
+    ? `<img src="${esc(CONFIG.portrait)}" alt="Une toile de mer de nuit en cours de peinture sur un chevalet" loading="lazy">`
     : `${artSVG("voie", 11)}<span class="ph-tag">Portrait à venir</span>`;
   $("#year").textContent = new Date().getFullYear();
   $$("#fbLink, #fbLink2, #fbLink3").forEach((a) => (a.href = CONFIG.facebook));

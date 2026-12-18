@@ -214,6 +214,10 @@ p { margin: 0 0 1rem; }
 .lb-nav:hover, .lb-close:hover { opacity: 1; color: var(--gold-deep); }
 .lb-close { position: absolute; top: 8px; right: 10px; z-index: 2; }
 
+.gallery-banner { margin: 0 0 clamp(36px, 5vw, 64px); aspect-ratio: 16 / 9; max-height: 78vh; width: 100%; overflow: hidden; background: var(--bg-2); }
+.gallery-banner img, .texture-art img, .order-image img { width: 100%; height: 100%; object-fit: cover; }
+.order-image { margin: 0; aspect-ratio: 4 / 5; max-width: 380px; overflow: hidden; background: var(--white); }
+
 /* L'artiste */
 .univers { background: var(--white); }
 .univers-grid { display: grid; grid-template-columns: 0.85fr 1fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
@@ -232,7 +236,7 @@ p { margin: 0 0 1rem; }
 .texture { background: var(--bg-2); }
 .texture p:not(.eyebrow):not(.lead) { color: var(--muted); margin-bottom: 2rem; }
 .texture-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 7vw, 100px); align-items: center; }
-.texture-art { position: relative; aspect-ratio: 1; overflow: hidden; box-shadow: 0 40px 60px -36px rgba(60, 45, 20, 0.5); border: 10px solid var(--white); }
+.texture-art { position: relative; aspect-ratio: 4 / 3; overflow: hidden; box-shadow: 0 40px 60px -36px rgba(60, 45, 20, 0.5); border: 10px solid var(--white); }
 
 /* Configurateur */
 .cfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
