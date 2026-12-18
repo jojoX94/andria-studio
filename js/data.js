@@ -27,7 +27,7 @@ const CONFIG = {
   email: "",
   // 2) adresse d'un service de formulaire (ex. Formspree : "https://formspree.io/f/xxxxxxx") :
   //    la demande est envoyée directement, sans quitter le site
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/xdezllyn",
 };
 
 /* ------------------------------------------------------------

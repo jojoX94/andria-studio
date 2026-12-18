@@ -64,6 +64,9 @@ Le site n'a pas de serveur : le formulaire a besoin d'une destination.
 1. **`CONFIG.formEndpoint`** (recommandé) — créer un formulaire gratuit sur un service comme
    [Formspree](https://formspree.io) et coller son adresse. Les demandes arrivent par e-mail, sans quitter le site.
 2. **`CONFIG.email`** — le formulaire ouvre la messagerie du visiteur avec un e-mail pré-rempli.
+Le site utilise actuellement Formspree (`CONFIG.formEndpoint`) : les demandes arrivent dans la boîte du compte
+Formspree, sans afficher d'adresse e-mail sur le site.
+
 3. **Si rien n'est renseigné** — le site prépare le message et propose de le copier pour l'envoyer via la page Facebook.
 
 ## Structure
