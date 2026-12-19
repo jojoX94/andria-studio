@@ -29,7 +29,8 @@ Le site est publié après une minute environ à l'adresse indiquée sur cette p
 | **Prix, formats, titres** | Liste `MODELES` : `prixImpression`, `prixToile`, `format`, `titre`, `description`. |
 | **Devise** | `CONFIG.devise`. |
 | **Portrait de l'artiste** | `CONFIG.portrait`, ex. `"assets/portrait.jpg"`. |
-| **Réception des demandes** | `CONFIG.email` et/ou `CONFIG.formEndpoint` (voir ci-dessous). |
+| **Adresse de contact** | `CONFIG.email` : affichée dans la section Contact et le pied de page. |
+| **Réception des demandes** | `CONFIG.formEndpoint` (voir ci-dessous). |
 
 Tant qu'un fichier n'est pas renseigné, un visuel provisoire dessiné (étiquette « Photo à venir ») s'affiche à sa place.
 

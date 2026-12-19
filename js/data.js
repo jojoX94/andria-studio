@@ -23,8 +23,9 @@ const CONFIG = {
   facebook: "https://www.facebook.com/profile.php?id=61595971247507",
 
   // RÉCEPTION DES DEMANDES — renseignez au moins l'un des deux :
-  // 1) adresse e-mail de l'atelier : le formulaire ouvre un e-mail pré-rempli
-  email: "",
+  // 1) adresse e-mail de contact de l'atelier : affichée sur le site (section Contact et pied
+  //    de page). Sans formEndpoint, le formulaire ouvre aussi un e-mail pré-rempli vers elle.
+  email: "andria.studio.ca@gmail.com",
   // 2) adresse d'un service de formulaire (ex. Formspree : "https://formspree.io/f/xxxxxxx") :
   //    la demande est envoyée directement, sans quitter le site
   formEndpoint: "https://formspree.io/f/xdezllyn",

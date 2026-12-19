@@ -23,6 +23,11 @@
     : `${artSVG("voie", 11)}<span class="ph-tag">Portrait à venir</span>`;
   $("#year").textContent = new Date().getFullYear();
   $$("#fbLink, #fbLink2, #fbLink3").forEach((a) => (a.href = CONFIG.facebook));
+  if (CONFIG.email) $$("#mailLink, #mailLink2").forEach((a) => {
+    a.href = `mailto:${CONFIG.email}`;
+    if (a.id === "mailLink") a.textContent = CONFIG.email;
+  });
+  else $$("#contactMail, #mailLink2").forEach((el) => el.remove());
   const modelArt = (m) => (m.image ? `<img src="${esc(m.image)}" alt="">` : artSVG(m.theme, MODELES.indexOf(m) + 31));
 
   /* ---------- Accueil : carrousel de mises en situation ---------- */
@@ -333,7 +338,7 @@
         updateForm();
         showDone("Merci, votre demande est envoyée.", "Andria vous répondra personnellement très bientôt.");
       } catch {
-        err.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez-nous sur Facebook.";
+        err.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez-nous par e-mail ou sur Facebook.";
         err.hidden = false;
       }
       btn.disabled = false;
